@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:RecipeToolTest.ViewModels"
+			 xmlns:v="clr-namespace:RecipeToolTest.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RecipeToolTest.Views.ColumDefineView"
+			 x:DataType="vm:ColumDefineModel">
+	<Grid RowDefinitions="Auto,3,*">
+		<StackPanel Grid.Row="0" Orientation="Horizontal">
+			<TextBlock Margin="10,2,2,2" Text="当前模板:" VerticalAlignment="Center"/>
+			<Label Margin="2,2,2,2" Content="{Binding Name}"/>
+		</StackPanel>
+		<Grid Grid.Row="1" Background="MediumSlateBlue"/>
+		<Grid Grid.Row="2">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="200" MaxWidth="300" MinWidth="10"/>
+				<ColumnDefinition Width="3"/>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="3"/>
+				<ColumnDefinition Width="100" MaxWidth="100" MinWidth="10"/>
+			</Grid.ColumnDefinitions>
+			<DataGrid Grid.Column="0" ItemsSource="{Binding ModelList}" SelectionChanged="ChoseFile" IsReadOnly="True">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="模板名称" Binding="{Binding Name}"/>
+					<DataGridTextColumn Header="时间" Binding="{Binding Time}"/>
+				</DataGrid.Columns>
+			</DataGrid>
+
+			<GridSplitter Grid.Column="1" Background="MediumSlateBlue" BorderThickness="1" BorderBrush="BlueViolet" ResizeDirection="Columns"/>
+			<DataGrid Grid.Column="2" ItemsSource="{Binding recipeColumsView}" SelectionChanged="ChoseRow">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="名称" Binding="{Binding Name}"/>
+					<DataGridTemplateColumn Header="数据类型" >
+						<DataGridTemplateColumn.CellTemplate>
+							<DataTemplate>
+								<!--Template="{DynamicResource BN}"-->
+								<ComboBox ItemsSource="{Binding AS}" SelectedItem="{Binding typeEnum}"/>
+							</DataTemplate>
+						</DataGridTemplateColumn.CellTemplate>
+					</DataGridTemplateColumn>
+					<DataGridTextColumn Header="偏移量" Binding="{Binding Offset}"/>
+					<DataGridTextColumn Header="DB号" Binding="{Binding DBid}"/>
+					<DataGridTextColumn Header="最小值" Binding="{Binding Mix}"/>
+					<DataGridTextColumn Header="最大值" Binding="{Binding Max}"/>
+					<DataGridTextColumn Header="默认值" Binding="{Binding DefultValue}"/>
+					<DataGridCheckBoxColumn Header="数组变量" Binding="{Binding IsArray}"/>
+					<DataGridTemplateColumn Header="变量个数">
+						<DataGridTemplateColumn.CellTemplate>
+							<DataTemplate>
+								<TextBox Text="{Binding ArrayNum}" IsEnabled="{Binding IsArray}"/>
+							</DataTemplate>
+						</DataGridTemplateColumn.CellTemplate>
+					</DataGridTemplateColumn>
+					<DataGridTemplateColumn Header="地址偏移量">
+						<DataGridTemplateColumn.CellTemplate>
+							<DataTemplate>
+								<TextBox Text="{Binding ArrayOffset}" IsEnabled="{Binding IsArray}"/>
+							</DataTemplate>
+						</DataGridTemplateColumn.CellTemplate>
+					</DataGridTemplateColumn>
+				</DataGrid.Columns>
+			</DataGrid>
+			<GridSplitter Grid.Column="3" Background="MediumSlateBlue" BorderThickness="1" BorderBrush="BlueViolet" ResizeDirection="Columns"/>
+			<StackPanel Grid.Column="4">
+				<Button Content="+" Command="{Binding AddRow}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,8,6,4"/>
+				<Button Content="-" Command="{Binding DeleteRow}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4"/>
+				<Button Content="▲" Command="{Binding MoveUp}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4"/>
+				<Button Content="▼" Command="{Binding MoveDown}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4"/>
+				<Button Content="保存模板" Command="{Binding SaveModel}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4"/>
+				<Button Content="删除模板" Command="{Binding DeleteModel}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4"/>
+			</StackPanel>
+		</Grid>
+		<UserControl Grid.Row="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Content="{Binding UserWindow}"/>
+	</Grid>
+</UserControl>

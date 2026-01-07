@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RecipeToolTest.Views.EditView">
+	<Grid>
+		<Grid>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="320" MaxWidth="400" MinWidth="60"/>
+				<ColumnDefinition Width="6"/>
+				<ColumnDefinition Width="*"/>
+				<ColumnDefinition Width="6"/>
+				<ColumnDefinition Width="220" MaxWidth="400" MinWidth="100"/>
+			</Grid.ColumnDefinitions>
+			<Grid Grid.Column="0">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="*"/>
+				</Grid.RowDefinitions>
+				<Grid Grid.Row="0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="*"/>
+					</Grid.ColumnDefinitions>
+					<Button Grid.Column="0" Content="新建" Command="{Binding BuildFile}" HorizontalAlignment="Stretch"/>
+					<Button Grid.Column="1" Content="删除" Command="{Binding DeleteFile}" HorizontalAlignment="Stretch"/>
+				</Grid>
+				<TreeDataGrid Grid.Row="1" Source="{Binding FileSource}"/>
+			</Grid>
+			<GridSplitter Grid.Column="1" Background="MediumSlateBlue" BorderThickness="1" BorderBrush="BlueViolet" ResizeDirection="Columns"/>
+			<Grid Grid.Column="2">
+				<TreeDataGrid Source="{Binding RecipeSource}" IsVisible="{Binding RecipeIsVisible}"/>
+			</Grid>
+			<GridSplitter Grid.Column="3" Background="MediumSlateBlue" BorderThickness="1" BorderBrush="BlueViolet" ResizeDirection="Columns"/>
+			<StackPanel Grid.Column="4">
+				<Grid Margin="6,4,6,4" HorizontalAlignment="Center">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="auto"/>
+						<ColumnDefinition Width="auto"/>
+					</Grid.ColumnDefinitions>
+					<TextBlock Grid.Column="0" Text="选中配方模板:"/>
+					<TextBlock Grid.Column="1" Text="{Binding RecipeModelName}"/>
+				</Grid>
+				<Button Content="隐藏配方" Command="{Binding HideRecipe}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,8,6,4"/>
+				<Button Content="下载配方" Command="{Binding DownloadRecipe}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4"/>
+				<Button Content="上传配方" Command="{Binding LoadRecipe}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4" IsVisible="False"/>
+				<Button Content="保存配方" Command="{Binding SaveRecipe}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="6,4,6,4"/>
+			</StackPanel>
+		</Grid>
+		<UserControl Content="{Binding UserWindow}"/>
+	</Grid>
+</UserControl>

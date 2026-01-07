@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:RecipeToolTest.ViewModels"
+			 xmlns:views="clr-namespace:RecipeToolTest.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RecipeToolTest.Views.MainView"
+             x:DataType="vm:MainViewModel">
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto"/>
+			<ColumnDefinition Width="5"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+		<Grid Grid.Column="0" Margin="0,5,0,0">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="Auto"/>
+			</Grid.RowDefinitions>
+			<MenuItem Header="_编辑配方" Command="{Binding OpenEV}" Grid.Row="0">
+				<MenuItem.Styles>
+					<Style Selector="MenuItem:focus">
+						<Setter Property="Background" Value="LightGray"/>
+					</Style>
+				</MenuItem.Styles>
+			</MenuItem>
+			<MenuItem Header="_配方模板" Command="{Binding OpenCDV}" Grid.Row="1">
+				<MenuItem.Styles>
+					<Style Selector="MenuItem:focus">
+						<Setter Property="Background" Value="LightGray"/>
+					</Style>
+				</MenuItem.Styles>
+			</MenuItem>
+			<MenuItem Header="设置" Command="{Binding OpenSV}" Grid.Row="3">
+				<MenuItem.Styles>
+					<Style Selector="MenuItem:focus">
+						<Setter Property="Background" Value="LightGray"/>
+					</Style>
+				</MenuItem.Styles>
+			</MenuItem>
+		</Grid>
+		<GridSplitter IsEnabled="False" Grid.Column="1" Background="MediumSlateBlue" BorderThickness="1" BorderBrush="BlueViolet" ResizeDirection="Columns"/>
+		<UserControl Content="{Binding userControl}" Grid.Column="2"/>
+	</Grid>
+</UserControl>

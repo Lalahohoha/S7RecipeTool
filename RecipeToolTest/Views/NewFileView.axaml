@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RecipeToolTest.Views.NewFileView"
+			 Background="#33646464"
+			 IsVisible="{Binding IsVisable}">
+	<Border MinHeight="180" MinWidth="200" BorderThickness="1" BorderBrush="Black" VerticalAlignment="Center" HorizontalAlignment="Center">
+		<Grid Background="LightGray">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="Auto"/>
+			</Grid.RowDefinitions>
+			<Label Grid.Row="0" Content="新建"/>
+			<Grid Grid.Row="1" Margin="20,0,20,0">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+				</Grid.RowDefinitions>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+				<Label Grid.Row="0" Grid.Column="0" Content="文件类型:"/>
+				<ComboBox Grid.Row="0" Grid.Column="1" SelectionChanged="ComboBox_SelectionChanged">
+					<ComboBoxItem Content="文件夹"/>
+					<ComboBoxItem Content="配方"/>
+					<ComboBoxItem Content="加密配方"/>
+				</ComboBox>
+				<Label Grid.Row="1" Grid.Column="0" Content="名称:"/>
+				<TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Name}"/>
+				<Label Grid.Row="2" Grid.Column="0" Content="密码:" IsVisible="{Binding PasswordVisible}"/>
+				<TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Password}" IsVisible="{Binding PasswordVisible}"/>
+				<Label Grid.Row="3" Grid.Column="0" Content="配方模板:" IsVisible="{Binding ModelListVisible}"/>
+				<ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding RecipeModel}" IsVisible="{Binding ModelListVisible}" SelectedItem="{Binding SelectedFile}">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Name}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+			</Grid>
+			<Grid Grid.Row="2">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="Auto"/>
+				</Grid.ColumnDefinitions>
+				<Button Grid.Column="0" HorizontalAlignment="Right" Margin="0,2,2,2" Content="确定" Command="{Binding Comfirm}"/>
+				<Button Grid.Column="1" HorizontalAlignment="Right" Margin="0,2,20,2" Content="取消" Command="{Binding Cancel}"/>
+			</Grid>
+		</Grid>
+	</Border>
+</UserControl>

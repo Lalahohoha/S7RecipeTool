@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RecipeToolTest.Views.SettingView">
+	<Grid Margin="10,10,10,10">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+		<Grid Grid.Row="0" Margin="10,5,10,5">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="100"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+			<Label Grid.Column="0" Content="S7 PLC Type:"/>
+			<ComboBox Grid.Column="1" SelectedIndex="{Binding Index}">
+				<ComboBoxItem Content="S71500"/>
+				<ComboBoxItem Content="S71200"/>
+				<ComboBoxItem Content="S7400"/>
+				<ComboBoxItem Content="S7300"/>
+				<ComboBoxItem Content="S7200Smart"/>
+				<ComboBoxItem Content="S7200"/>
+			</ComboBox>
+		</Grid>
+		<Grid Grid.Row="1" Margin="10,5,10,5">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="100"/>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
+			<Label Grid.Column="0" Content="PLC IP:"/>
+			<MaskedTextBox Grid.Column="1" Text="{Binding IP}"/>
+		</Grid>
+		<Grid Grid.Row="2" Margin="10,5,10,5">
+			<Button Content="重连" Command="{Binding ReConnect}"/>
+		</Grid>
+	</Grid>
+</UserControl>
